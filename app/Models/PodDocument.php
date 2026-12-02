@@ -74,7 +74,9 @@ class PodDocument extends Model
     public function prunable(): Builder
     {
         // Use your preferred date column: 'created_at', 'indexed_at', or a parsed document date
-        \DB::listen(fn($q) => dump($q->sql, $q->bindings));
+
+        //below comment logs query in terminal
+        // \DB::listen(fn($q) => dump($q->sql, $q->bindings));
         return static::where('created_at', '<=', now()->subYear());
     }
 
@@ -87,8 +89,8 @@ class PodDocument extends Model
         $filePath = $mountPath . '/' . ltrim($this->filename, '/');
 
         // Safety check: Ensure the SMB mount is actually connected
-        // if (!is_dir($mountPath) || !is_writable($mountPath)) {
-        if (!is_dir($mountPath)) {
+        if (!is_dir($mountPath) || !is_writable($mountPath)) {
+        
             Log::error("SMB mount unavailable or not writable during prune for: {$filePath}");
             throw new \RuntimeException("Mount point {$mountPath} is unavailable. Aborting prune.");
         }
