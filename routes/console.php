@@ -10,6 +10,11 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 
+Schedule::command('inspire')
+    ->everyMinute()
+    ->appendOutputTo(storage_path('logs/pod-index.log'));
+
+
 Schedule::command('pod:index')->dailyAt('23:00')->withoutOverlapping();
 
 
