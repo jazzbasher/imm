@@ -8,177 +8,166 @@
 @include('partials.flash-messages')
 
 <section class="content">
-   <div class="container-fluid">
-      <div class="row g-6 justify-content-center">  
-
-         <div class="card">
-            @if ($marketings->isEmpty())
-            <div class="empty-state">
-                No marketing documents have been uploaded yet.
-            </div>
-        @else
-            <div class="grid">
-                @foreach ($marketings as $marketing)
-                    <div class="card">
-                        <a href="{{ route('marketing.view', $marketing) }}"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="thumb-link">
-                            <span class="thumb-status"></span>
-                            <canvas class="pdf-canvas"
-                                    data-pdf-url="{{ route('marketing.view', $marketing) }}"></canvas>
-
-                        </a>
-
-                        <div class="card-body">
-                            <div class="doc-title">{{ $marketing->title }}</div>
-                            <div class="doc-meta">
-                                {{ $marketing->created_at->format('M j, Y') }}
-                            </div>
-
-                            <div class="actions">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                @if ($marketings->isEmpty())
+                    <div class="empty-state">
+                        No marketing documents have been uploaded yet.
+                    </div>
+                @else
+                    <div class="pdf-grid">
+                        @foreach ($marketings as $marketing)
+                            <div class="pdf-card">
                                 <a href="{{ route('marketing.view', $marketing) }}"
                                    target="_blank"
                                    rel="noopener noreferrer"
-                                   class="btn btn-secondary">
-                                    View
+                                   class="thumb-link">
+                                    <span class="thumb-status">Loading preview...</span>
+                                    <canvas class="pdf-canvas"
+                                            data-pdf-url="{{ route('marketing.view', $marketing) }}"></canvas>
                                 </a>
-                                <a href="{{ route('marketing.download', $marketing) }}"
-                                   class="btn btn-primary">
-                                    Download
-                                </a>
+
+                                <div class="pdf-card-body">
+                                    <div class="doc-title" title="{{ $marketing->title }}">
+                                        {{ $marketing->title }}
+                                    </div>
+                                    <div class="doc-meta">
+                                        {{ $marketing->created_at->format('M j, Y') }}
+                                    </div>
+
+                                    <div class="actions">
+                                        <a href="{{ route('marketing.view', $marketing) }}"
+                                           target="_blank"
+                                           rel="noopener noreferrer"
+                                           class="btn btn-secondary">
+                                            View
+                                        </a>
+                                        <a href="{{ route('marketing.download', $marketing) }}"
+                                           class="btn btn-primary">
+                                            Download
+                                        </a>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
+                        @endforeach
                     </div>
-                @endforeach
+                @endif
             </div>
-        @endif
         </div>
-
-
-      </div>
-   </div>
+    </div>
 </section>
-
 @stop
 
 @section('css')
 <style>
-.container {
-            max-width: 1050px;
-            margin: 0 auto;
-        }
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-        }
-        .header h1 {
-            font-size: 1.5rem;
-            margin: 0;
-        }
-        .alert {
-            background-color: #dcfce7;
-            border: 1px solid #86efac;
-            color: #166534;
-            padding: 0.75rem 1rem;
-            border-radius: 6px;
-            margin-bottom: 1.5rem;
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 1.25rem;
-        }
-        .card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-        .thumb-link {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: #f1f5f9;
-            border-bottom: 1px solid #e2e8f0;
-            aspect-ratio: 3 / 4;
-            overflow: hidden;
-            text-decoration: none;
-        }
-        .pdf-canvas {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: top;
-            display: block;
-        }
-        .thumb-status {
-            position: absolute;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: #64748b;
-        }
-        .card-body {
-            padding: 1rem;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-        }
-        .doc-title {
-            font-weight: 600;
-            font-size: 1rem;
-            margin-bottom: 0.25rem;
-        }
-        .doc-meta {
-            font-size: 0.8rem;
-            color: #64748b;
-            margin-bottom: 1rem;
-        }
-        .actions {
-            margin-top: auto;
-            display: flex;
-            gap: 0.5rem;
-        }
-        .btn {
-            flex: 1;
-            text-align: center;
-            padding: 0.45rem 0.75rem;
-            font-size: 0.85rem;
-            font-weight: 500;
-            text-decoration: none;
-            border-radius: 5px;
-            border: 1px solid transparent;
-        }
-        .btn-primary {
-            background-color: #2563eb;
-            color: #ffffff;
-        }
-        .btn-primary:hover {
-            background-color: #1d4ed8;
-        }
-        .btn-secondary {
-            background-color: #ffffff;
-            color: #334155;
-            border-color: #cbd5e1;
-        }
-        .btn-secondary:hover {
-            background-color: #f1f5f9;
-        }
-        .empty-state {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            text-align: center;
-            color: #64748b;
-            padding: 3rem 1rem;
-        }
-      </style>
-      @stop
+    .pdf-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 1.25rem;
+        width: 100%;
+    }
+    .pdf-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .pdf-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    .thumb-link {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #f1f5f9;
+        border-bottom: 1px solid #e2e8f0;
+        aspect-ratio: 3 / 4;
+        overflow: hidden;
+        text-decoration: none;
+    }
+    .pdf-canvas {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+        display: block;
+    }
+    .thumb-status {
+        position: absolute;
+        z-index: 1;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #64748b;
+    }
+    .pdf-card-body {
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+    .doc-title {
+        font-weight: 600;
+        font-size: 1rem;
+        margin-bottom: 0.25rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .doc-meta {
+        font-size: 0.8rem;
+        color: #64748b;
+        margin-bottom: 1rem;
+    }
+    .actions {
+        margin-top: auto;
+        display: flex;
+        gap: 0.5rem;
+    }
+    .actions .btn {
+        flex: 1;
+        text-align: center;
+        padding: 0.45rem 0.75rem;
+        font-size: 0.85rem;
+        font-weight: 500;
+        text-decoration: none;
+        border-radius: 5px;
+        border: 1px solid transparent;
+    }
+    .actions .btn-primary {
+        background-color: #2563eb;
+        color: #ffffff;
+    }
+    .actions .btn-primary:hover {
+        background-color: #1d4ed8;
+    }
+    .actions .btn-secondary {
+        background-color: #ffffff;
+        color: #334155;
+        border-color: #cbd5e1;
+    }
+    .actions .btn-secondary:hover {
+        background-color: #f1f5f9;
+    }
+    .empty-state {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        text-align: center;
+        color: #64748b;
+        padding: 3rem 1rem;
+    }
+</style>
+@stop
 
       @section('js')
       <script type="module">
