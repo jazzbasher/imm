@@ -117,11 +117,10 @@
     .doc-title {
         font-weight: 600;
         font-size: 1rem;
+        line-height: 1.4;
+        color: #1e293b;
         margin-bottom: 0.25rem;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
+        word-break: break-word;
     }
     .doc-meta {
         font-size: 0.8rem;
