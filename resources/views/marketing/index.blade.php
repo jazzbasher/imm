@@ -1,6 +1,6 @@
 @extends('adminlte::page')
 
-@section('title', 'Marketing Upload/Mgmt')
+@section('title', 'Marketing')
 
 @section('content')
 
