@@ -9,6 +9,17 @@
 
 <section class="content">
     <div class="container-fluid">
+
+       @can('admin')
+            <div class="row mb-3">
+                <div class="col-12">
+                    <a href="{{ route('marketing.create') }}" class="btn btn-warning">
+                        + Manage Marketing
+                    </a>
+                </div>
+            </div>
+        @endcan
+
         <div class="row">
             <div class="col-12">
                 @if ($marketings->isEmpty())

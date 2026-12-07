@@ -422,6 +422,12 @@ return [
             'icon_color' => 'red',
             'submenu' => [
                 [
+                    'text' => 'Marketing',
+                    'url' => '/marketing',
+                    'icon' => 'far fa-paper-plane',
+                    'icon_color' => 'info',
+                ],
+                [
                     'text' => 'Online CC Processing',
                     'url' => 'https://paytrace.com/login.pay',
                     'target' => '_blank',
