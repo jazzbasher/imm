@@ -15,6 +15,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\SalesHaltController;
 use App\Http\Controllers\PowerBIController;
 use App\Http\Controllers\PodSearchController;
+use App\Http\Controllers\MarketingController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
 
@@ -72,6 +73,10 @@ Route::get('/accounting/taxexemptcert', [WarehouseController::class, 'taxexemptc
 
 Route::get('/pod-search', [PodSearchController::class, 'index'])->name('pod.search');
 Route::get('/pod-search/{document}/view', [PodSearchController::class, 'show'])->name('pod.view');
+
+Route::get('/marketing', [MarketingController::class, 'index'])->name('marketing.index');
+Route::get('/marketing/{marketing}/view', [MarketingController::class, 'show'])->name('marketing.view');
+Route::get('/marketing/{marketing}/download', [MarketingController::class, 'download'])->name('marketing.download');
 
 
 
@@ -237,6 +242,13 @@ Route::post('/3m', [POSReportController::class, 'mmmexport'])->name('mmm.report'
          Route::get('/saleshalt/details/{itemid}/{custid}', [SalesHaltController::class, 'details'])->name('saleshalt.details');
 
          Route::get('/powerbi/itemsaleshistory/{itemid}/{custid}/{supplierid}', [PowerBIController::class, 'itemsaleshistory'])->name('powerbi.itemsaleshistory');
+
+
+         Route::get('/marketing/create', [MarketingController::class, 'create'])->name('marketing.create');
+
+         Route::post('/marketing', [MarketingController::class, 'store'])->name('marketing.store');
+
+         Route::delete('/marketing/{marketing}', [MarketingController::class, 'destroy'])->name('marketing.destroy');
 
 
     });  /*** <- ends ADMIN middleware  -> ***/
