@@ -34,7 +34,7 @@ class APRemittanceController extends Controller
         foreach ($mapping as $map) {
             if(empty($map->vendor->vendor_name)) {
 
-                $vendorname = '!!! Vendor ID does not exist in Prophet !!!';
+                $vendorname = '!!! VendorID or Class AD not in Prophet !!!';
             } else {
                 $vendorname = $map->vendor->vendor_name;
             }
@@ -152,7 +152,11 @@ class APRemittanceController extends Controller
 
     public function admapdestroy($id)
     {
-        dd($id);
+        $destroy = ADSupplierMap::findOrFail($id);
+        $destroy->delete();
+
+
+        return redirect()->route('remit.mapping')->with('success', 'Vendor Deleted Successfully');
     }
 
 

@@ -40,8 +40,12 @@
                 </form>
               </div>
               <div class="card-footer">
-
-              @endforeach
+                <form action="{{ route('admap.vendordestroy', ['id' => $vendor->vendor_id]) }}" method="POST" onsubmit="return confirm('This action will permanantly delete this Vendor from mapping.  Are you sure??');">
+                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="id" value ="{{ $vendor->vendor_id }}">
+                    <button type="submit" class="btn btn-link"><small style="color:red;">Delete This Vendor</small></button>
+                </form>
+              @endforeach 
             </div>             
           </div>       
         </div>

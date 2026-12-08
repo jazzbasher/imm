@@ -24,7 +24,7 @@
             <div class="col-12">
                 @if ($marketings->isEmpty())
                     <div class="empty-state">
-                        No marketing documents have been uploaded yet.
+                        The Marketing Library is currently empty
                     </div>
                 @else
                     <div class="pdf-grid">
@@ -179,8 +179,8 @@
 </style>
 @stop
 
-      @section('js')
-      <script type="module">
+@section('js')
+<script type="module">
     import * as pdfjsLib from "{{ asset('js/pdf.mjs') }}";
 
     pdfjsLib.GlobalWorkerOptions.workerSrc = "{{ asset('js/pdf.worker.mjs') }}";
@@ -188,14 +188,13 @@
     document.querySelectorAll('canvas[data-pdf-url]').forEach(async (canvas) => {
         const pdfUrl = canvas.dataset.pdfUrl?.trim();
 
-        // 1. Skip canvases with missing or empty URLs
         if (!pdfUrl) {
             console.warn('Skipping PDF thumbnail: empty data-pdf-url on canvas', canvas);
             return;
         }
 
         try {
-            // 2. Pass as an explicit { url: ... } object
+
             const pdf = await pdfjsLib.getDocument({ url: pdfUrl }).promise;
             const page = await pdf.getPage(1);
 
@@ -214,4 +213,4 @@
         }
     });
 </script>
-    @stop
+@stop
